@@ -1,0 +1,15 @@
+# agent-security-lab
+
+Free files from **The Deploy Lab** YouTube series *AI Agent Security*: every demo is run for real in a local Kubernetes lab, then explained.
+
+Everything here is a lab. The "prod" namespace is pretend (`agentlab-prod`), and nothing real lives in it.
+
+| Episode | Folder | What's inside |
+|---|---|---|
+| 1. An AI agent deleted prod. One Kyverno policy said no | [`ep1/`](ep1/) | the policy, the demo namespace, the real terminal output, the install checklist, the cleanup checklist |
+
+More episodes are added as they go live.
+
+## Use at your own risk
+
+These are teaching examples. Read every file before you apply it, try it on a throwaway cluster first, and scope any policy as tightly as you can.
