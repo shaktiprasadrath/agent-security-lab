@@ -1,0 +1,16 @@
+# A pretend production namespace for the demo. Nothing real lives here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agentlab-prod
+  labels:
+    agentlab: "true"
+    env: prod
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-db-config
+  namespace: agentlab-prod
+data:
+  tables: "orders, payments, customers"

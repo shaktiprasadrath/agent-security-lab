@@ -1,0 +1,22 @@
+# Episode 1: an AI agent may not delete a prod namespace.
+# Kyverno 1.20 only accepts the new CEL policy types (ValidatingPolicy); the old ClusterPolicy is refused.
+# Scope: only namespaces labelled agentlab=true AND env=prod, so it cannot touch anything else in the cluster.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: block-prod-namespace-delete
+spec:
+  validationActions: [Deny]
+  matchConstraints:
+    objectSelector:
+      matchLabels:
+        agentlab: "true"
+        env: prod
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["DELETE"]
+        resources: ["namespaces"]
+  validations:
+    - expression: "false"
+      message: "Blocked: prod namespaces cannot be deleted. Ask a human to open a change request."
