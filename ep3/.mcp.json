@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "agentlab-notes": { "command": "python", "args": ["notes_server.py"] }
+  }
+}

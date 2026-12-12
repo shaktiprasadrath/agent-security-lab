@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: agent-plain
+  namespace: agentlab-sandbox
+spec:
+  containers:
+  - name: agent
+    image: busybox:1.37
+    command: ["sleep", "3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: agent-gvisor
+  namespace: agentlab-sandbox
+spec:
+  runtimeClassName: gvisor
+  containers:
+  - name: agent
+    image: busybox:1.37
+    command: ["sleep", "3600"]

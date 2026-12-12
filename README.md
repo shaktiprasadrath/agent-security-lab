@@ -7,6 +7,9 @@ Everything here is a lab. The "prod" namespace is pretend (`agentlab-prod`), and
 | Episode | Folder | What's inside |
 |---|---|---|
 | 1. An AI agent deleted prod. One Kyverno policy said no | [`ep1/`](ep1/) | the policy, the demo namespace, the real terminal output, the install checklist, the cleanup checklist |
+| 2. Is your AI agent really sandboxed? Docker vs gVisor | [`ep2/`](ep2/) | the RuntimeClass, the kind config, the agent pods, the gVisor checks, the real demo output, the checklist |
+| 3. Securing MCP servers | [`ep3/`](ep3/) | a tiny MCP server, the .mcp.json, the deny rule and logging hook settings, the checklist |
+| 4. Claude Code still reads your .env | [`ep4/`](ep4/) | the Read deny rules settings file, the test results (fake password only), the checklist |
 
 More episodes are added as they go live.
 

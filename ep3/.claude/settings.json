@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": ["mcp__agentlab-notes__delete_note"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "mcp__.*", "hooks": [ { "type": "command", "command": "python log_mcp.py" } ] }
+    ]
+  }
+}
