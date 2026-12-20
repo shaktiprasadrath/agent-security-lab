@@ -10,6 +10,7 @@ Everything here is a lab. The "prod" namespace is pretend (`agentlab-prod`), and
 | 2. Is your AI agent really sandboxed? Docker vs gVisor | [`ep2/`](ep2/) | the RuntimeClass, the kind config, the agent pods, the gVisor checks, the real demo output, the checklist |
 | 3. Securing MCP servers | [`ep3/`](ep3/) | a tiny MCP server, the .mcp.json, the deny rule and logging hook settings, the checklist |
 | 4. Claude Code still reads your .env | [`ep4/`](ep4/) | the Read deny rules settings file, the test results (fake password only), the checklist |
+| 5. Your AI agent doesn't need admin: read-only Kubernetes access | [`ep5/`](ep5/) | the ServiceAccount + Role + RoleBinding YAML, the can-i checks, the Claude Code test, the checklist |
 
 More episodes are added as they go live.
 

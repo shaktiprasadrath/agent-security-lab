@@ -1,0 +1,17 @@
+# DO NOT USE: the bad example from Episode 5. list on secrets prints every secret value.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: looks-read-only, namespace: agentlab-dev }
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["list"]
+- apiGroups: [""]
+  resources: ["pods", "pods/exec"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: looks-read-only, namespace: agentlab-dev }
+subjects: [{ kind: ServiceAccount, name: agent, namespace: agentlab-dev }]
+roleRef: { kind: Role, name: looks-read-only, apiGroup: rbac.authorization.k8s.io }
