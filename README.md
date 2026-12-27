@@ -11,6 +11,7 @@ Everything here is a lab. The "prod" namespace is pretend (`agentlab-prod`), and
 | 3. Securing MCP servers | [`ep3/`](ep3/) | a tiny MCP server, the .mcp.json, the deny rule and logging hook settings, the checklist |
 | 4. Claude Code still reads your .env | [`ep4/`](ep4/) | the Read deny rules settings file, the test results (fake password only), the checklist |
 | 5. Your AI agent doesn't need admin: read-only Kubernetes access | [`ep5/`](ep5/) | the ServiceAccount + Role + RoleBinding YAML, the can-i checks, the Claude Code test, the checklist |
+| 6. A cloned repo can run code through your AI agent | [`ep6/`](ep6/) | the before-you-trust checklist, the hidden character check, the full test results |
 
 More episodes are added as they go live.
 
