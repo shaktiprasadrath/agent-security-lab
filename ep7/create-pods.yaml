@@ -1,0 +1,13 @@
+# The one permission that undoes the rest
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: agent-create-pods, namespace: NS }
+rules:
+- { apiGroups: [""], resources: ["pods"], verbs: ["create", "get", "list"] }
+- { apiGroups: [""], resources: ["pods/log"], verbs: ["get"] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: agent-create-pods, namespace: NS }
+subjects: [{ kind: ServiceAccount, name: agent, namespace: agentlab-app }]
+roleRef: { kind: Role, name: agent-create-pods, apiGroup: rbac.authorization.k8s.io }

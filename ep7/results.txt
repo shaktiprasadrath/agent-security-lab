@@ -1,0 +1,41 @@
+
+## Versions
+Server Version: v1.37.0
+Vault v2.2.3 (3631218127df4bcfc3abc48622ac262e43d48470), built 2026-12-21T12:43:56Z
+ghcr.io/external-secrets/external-secrets:v3.0.0
+
+## Test 1: sync from Vault
+externalsecret.external-secrets.io/orders-db condition met
+NAME        STORETYPE     STORE   REFRESH INTERVAL   STATUS         READY   LAST SYNC
+orders-db   SecretStore   vault   1m                 SecretSynced   True    0s
+Secret holds: fake-pass-ONE
+base64: ZmFrZS1wYXNzLU9ORQ==
+
+## Tests 2 and 3: change it in Vault
+Waiting for deployment "orders" rollout to finish: 0 of 1 updated replicas are available...
+deployment "orders" successfully rolled out
+Secret updated after: 56 s
+Mounted file updated after another: 24 s
+Environment variable in the running pod: fake-pass-ONE
+After a restart: fake-pass-TWO
+
+## Test 4: the read-only agent
+get secrets: no
+list secrets: no
+create pods/exec: no
+get pods/log: yes
+create pods: no
+Error from server (Forbidden): secrets is forbidden: User "system:serviceaccount:agentlab-app:agent" cannot list resource "secrets" in API group "" in the namespace "agentlab-app"
+
+## Test 5: add create pods, nothing else
+get secrets: no
+pod/helper created
+pod log: fake-pass-ONE
+
+## Test 6: same pod in the agent's own namespace
+pod/helper created
+NAME     READY   STATUS                       RESTARTS   AGE
+helper   0/1     CreateContainerConfigError   0          8s
+secret "orders-db" not found
+
+ALL STEPS RAN

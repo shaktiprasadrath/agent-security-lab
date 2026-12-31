@@ -12,6 +12,7 @@ Everything here is a lab. The "prod" namespace is pretend (`agentlab-prod`), and
 | 4. Claude Code still reads your .env | [`ep4/`](ep4/) | the Read deny rules settings file, the test results (fake password only), the checklist |
 | 5. Your AI agent doesn't need admin: read-only Kubernetes access | [`ep5/`](ep5/) | the ServiceAccount + Role + RoleBinding YAML, the can-i checks, the Claude Code test, the checklist |
 | 6. A cloned repo can run code through your AI agent | [`ep6/`](ep6/) | the before-you-trust checklist, the hidden character check, the full test results |
+| 7. External Secrets Operator with HashiCorp Vault | [`ep7/`](ep7/) | the YAML, the secrets checklist, the six tests and their results |
 
 More episodes are added as they go live.
 
